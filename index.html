@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mi Portafolio 3D</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+</head>
+<body>
+    <nav>
+        <button id="btn-minecraft">Minecraft</button>
+        <button id="btn-map">Map</button>
+        <button id="btn-orbit">Orbit</button>
+        <button id="btn-pointerlock">Pointer Lock</button>
+        <button id="btn-transform">Transform</button>
+    </nav>
+
+    <div id="canvas-container">
+        <p>Selecciona una demo en el menú para comenzar.</p>
+    </div>
+
+    <script type="module" src="assets/js/main.js"></script>
+</body>
+</html>

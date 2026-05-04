@@ -1,0 +1,50 @@
+/* Configuración base */
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: #000;
+    font-family: sans-serif;
+}
+
+/* Contenedor del canvas */
+#canvas-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+}
+
+/* Menú de navegación superior */
+nav {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 200; /* Asegura que esté por encima del blocker */
+    background: rgba(255, 255, 255, 0.8);
+    padding: 10px;
+    border-radius: 5px;
+    display: flex;
+    gap: 5px;
+}
+
+/* Estilos para el bloqueador (PointerLock) */
+#blocker {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#instructions {
+    color: white;
+    text-align: center;
+    cursor: pointer;
+}
