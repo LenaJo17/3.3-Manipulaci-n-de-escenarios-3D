@@ -15,10 +15,10 @@ export function initTransform(container) {
             font-size:13px;
             pointer-events:none;
         ">
-            "W" translate | "E" rotate | "R" scale | "+/-" size<br>
-            "Q" world/local | "Shift" snap<br>
-            "X/Y/Z" axis | "Space" enable<br>
-            "Esc" reset | "C" camera
+            W translate | E rotate | R scale | +/- size<br>
+            Q world/local | Shift snap<br>
+            X/Y/Z axis | Space enable<br>
+            Esc reset | C camera
         </div>
     `;
 
@@ -37,28 +37,20 @@ export function initTransform(container) {
     renderer.setSize(container.clientWidth, container.clientHeight);
     container.appendChild(renderer.domElement);
 
-    // Grid grande como demo
-    scene.add(new THREE.GridHelper(10, 20, 0x888888, 0x444444));
+    scene.add(new THREE.GridHelper(10, 20));
 
-    // Luces
     scene.add(new THREE.AmbientLight(0xffffff, 0.5));
 
     const light = new THREE.DirectionalLight(0xffffff, 2);
     light.position.set(1, 1, 1);
     scene.add(light);
 
-    // Cubo
     const mesh = new THREE.Mesh(
         new THREE.BoxGeometry(),
-        new THREE.MeshStandardMaterial({
-            color: 0x888888,
-            roughness: 0.5,
-            metalness: 0.1
-        })
+        new THREE.MeshStandardMaterial({ color: 0x888888 })
     );
     scene.add(mesh);
 
-    // Controles
     const orbit = new OrbitControls(camera, renderer.domElement);
 
     const control = new TransformControls(camera, renderer.domElement);
@@ -69,35 +61,73 @@ export function initTransform(container) {
         orbit.enabled = !event.value;
     });
 
-    // Teclado
+    // TECLAS COMPLETAS
     const onKeyDown = (event) => {
+
         switch (event.key.toLowerCase()) {
+
             case 'q':
                 control.setSpace(control.space === 'local' ? 'world' : 'local');
                 break;
-            case 'w':
-                control.setMode('translate');
+
+            case 'w': control.setMode('translate'); break;
+            case 'e': control.setMode('rotate'); break;
+            case 'r': control.setMode('scale'); break;
+
+            case '+':
+            case '=':
+                control.setSize(control.size + 0.1);
                 break;
-            case 'e':
-                control.setMode('rotate');
+
+            case '-':
+            case '_':
+                control.setSize(Math.max(control.size - 0.1, 0.1));
                 break;
-            case 'r':
-                control.setMode('scale');
-                break;
+
+            case 'x': control.showX = !control.showX; break;
+            case 'y': control.showY = !control.showY; break;
+            case 'z': control.showZ = !control.showZ; break;
+
             case ' ':
                 control.enabled = !control.enabled;
+                break;
+
+            case 'escape':
+                control.reset();
+                break;
+
+            case 'c':
+                camera.position.set(
+                    Math.random() * 6 - 3,
+                    Math.random() * 6,
+                    Math.random() * 6 - 3
+                );
+                camera.lookAt(0, 0, 0);
+                break;
+
+            case 'shift':
+                control.setTranslationSnap(1);
+                control.setRotationSnap(THREE.MathUtils.degToRad(15));
+                control.setScaleSnap(0.25);
                 break;
         }
     };
 
-    window.addEventListener('keydown', onKeyDown);
+    const onKeyUp = (event) => {
+        if (event.key.toLowerCase() === 'shift') {
+            control.setTranslationSnap(null);
+            control.setRotationSnap(null);
+            control.setScaleSnap(null);
+        }
+    };
 
-    // Render loop
+    window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('keyup', onKeyUp);
+
     renderer.setAnimationLoop(() => {
         renderer.render(scene, camera);
     });
 
-    // Resize
     const onResize = () => {
         camera.aspect = container.clientWidth / container.clientHeight;
         camera.updateProjectionMatrix();
@@ -108,6 +138,7 @@ export function initTransform(container) {
 
     return () => {
         window.removeEventListener('keydown', onKeyDown);
+        window.removeEventListener('keyup', onKeyUp);
         window.removeEventListener('resize', onResize);
         control.dispose();
         orbit.dispose();

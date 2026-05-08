@@ -2,7 +2,13 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Mi Portafolio 3D</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Portfolio | Cyberpunk Edition</title>
+    
+    <link rel="icon" type="image/png" href="assets/img/3D.png">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/style.css">
 
     <script type="importmap">
@@ -14,19 +20,50 @@
         }
     </script>
 </head>
-<body>
-    <nav>
-        <button id="btn-minecraft">Minecraft</button>
-        <button id="btn-map">Map</button>
-        <button id="btn-orbit">Orbit</button>
-        <button id="btn-pointerlock">Pointer Lock</button>
-        <button id="btn-transform">Transform</button>
+<body class="d-flex flex-column min-vh-100">
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand neon-blue" href="#">JOLETTE_OS // V1.0</a>
+            <div class="ms-auto">
+                <span class="badge rounded-pill bg-purple">Status: Online</span>
+            </div>
+        </div>
     </nav>
 
-    <div id="canvas-container">
-        <p>Selecciona una demo en el menú para comenzar.</p>
+    <div class="container flex-grow-1 py-4">
+        <div class="text-center mb-4">
+            <h1 class="neon-title mb-4">Manipulación de Escenarios</h1>
+            
+            <div class="d-flex flex-wrap justify-content-center gap-2" id="nav-demos">
+                <button class="uiverse-btn" id="btn-minecraft">Minecraft</button>
+                <button class="uiverse-btn" id="btn-map">Map</button>
+                <button class="uiverse-btn" id="btn-orbit">Orbit</button>
+                <button class="uiverse-btn" id="btn-pointerlock">Pointer Lock</button>
+                <button class="uiverse-btn" id="btn-transform">Transform</button>
+            </div>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-12 col-xl-10">
+                <div id="canvas-container">
+                    <div id="placeholder-msg">
+                        <p class="neon-pink">SISTEMA LISTO</p>
+                        <small class="text-white-50">Selecciona una demo para cargar los recursos 3D</small>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 
+    <footer class="py-3 bg-dark border-top-neon mt-auto">
+        <div class="container text-center">
+            <p class="mb-0 text-white-50">Desarrollado por: <span class="neon-blue-text fw-bold">Jolette Ochoa.</span></p>
+            <small class="text-muted">© 2026 - Three.js Web Dev Project</small>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script type="module" src="assets/js/main.js"></script>
 </body>
 </html>
